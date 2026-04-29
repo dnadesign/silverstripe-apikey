@@ -8,30 +8,30 @@ use SilverStripe\Forms\GridField\GridField_FormAction;
 use SilverStripe\Forms\GridField\GridField_HTMLProvider;
 
 /**
- * Adds the API key creation button to a GridField
+ * Adds the API key creation button to a GridField.
  *
  * @package forms
  * @subpackage fields-gridfield
  */
-
 class GridFieldAddApiKeyButton implements GridField_HTMLProvider, GridField_ActionProvider
 {
     /**
      * Fragment to write the button to
      */
-    protected $targetFragment;
+    protected string $targetFragment;
 
     /**
      * @param string $targetFragment The HTML fragment to write the button into
-     * @param array $exportColumns The columns to include in the export
      */
-    public function __construct($targetFragment = "after")
+    public function __construct(string $targetFragment = 'after')
     {
         $this->targetFragment = $targetFragment;
     }
 
     /**
-     * Place the export button in a <p> tag below the field
+     * Place the button in the specified fragment.
+     *
+     * @return array<string, string>
      */
     public function getHTMLFragments($gridField)
     {
@@ -44,19 +44,22 @@ class GridFieldAddApiKeyButton implements GridField_HTMLProvider, GridField_Acti
         );
         $button->addExtraClass('btn btn-primary font-icon-plus');
 
-        return array(
+        return [
             $this->targetFragment => $button->Field(),
-        );
+        ];
     }
 
+    /**
+     * @return array<string>
+     */
     public function getActions($gridField)
     {
-        return array('addApiKey');
+        return ['addApiKey'];
     }
 
     public function handleAction(GridField $gridField, $actionName, $arguments, $data)
     {
-        if ($actionName == 'addapikey') {
+        if ($actionName === 'addapikey') {
             MemberApiKey::createKey($gridField->getForm()->getRecord()->ID);
         }
     }
