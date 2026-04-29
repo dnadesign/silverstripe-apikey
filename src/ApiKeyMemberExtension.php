@@ -2,21 +2,29 @@
 
 namespace Sminnee\ApiKey;
 
+use SilverStripe\Core\Extension;
 use SilverStripe\Forms\FieldList;
 use SilverStripe\Forms\GridField\GridFieldAddExistingAutocompleter;
 use SilverStripe\Forms\GridField\GridFieldAddNewButton;
 use SilverStripe\Forms\GridField\GridFieldDeleteAction;
 use SilverStripe\Forms\GridField\GridFieldDetailForm;
 use SilverStripe\Forms\GridField\GridFieldEditButton;
-use SilverStripe\ORM\DataExtension;
 
-class ApiKeyMemberExtension extends DataExtension
+/**
+ * Adds API key management UI to Member CMS fields.
+ * Automatically scaffolds a GridField for managing API keys.
+ */
+class ApiKeyMemberExtension extends Extension
 {
-    private static $has_many = [
+    private static array $has_many = [
         'ApiKeys' => MemberApiKey::class,
     ];
 
-    public function updateCMSFields(FieldList $fields)
+    /**
+     * Customise the API key GridField in the CMS.
+     * Removes unnecessary components and adds a custom "Create API Key" button.
+     */
+    protected function updateCMSFields(FieldList $fields): void
     {
         $grid = $fields->dataFieldByName('ApiKeys');
         if (!$grid) {

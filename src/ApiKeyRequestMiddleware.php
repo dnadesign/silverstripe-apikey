@@ -11,21 +11,22 @@ use SilverStripe\Core\Injector\Injector;
 use SilverStripe\Security\IdentityStore;
 
 /**
- * Initialises the versioned stage when a request is made.
- *
- * @package framework
- * @subpackage control
+ * HTTP middleware that authenticates requests using an API key header.
+ * If a valid API key is found, the corresponding member is logged in
+ * for the duration of the request.
  */
 class ApiKeyRequestMiddleware implements HTTPMiddleware
 {
-    public function process(HTTPRequest $request, callable $delegate)
+    public function process(HTTPRequest $request, callable $delegate): mixed
     {
         $headerName = Config::inst()->get(self::class, 'header_name');
         $key = $request->getHeader($headerName);
         if ($key) {
+            $matchingKey = null;
             try {
                 $matchingKey = MemberApiKey::findByKey($key);
             } catch (LogicException $e) {
+                // Swallow database corruption errors gracefully
             }
 
             if (!$matchingKey) {

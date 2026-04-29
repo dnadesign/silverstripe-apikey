@@ -10,16 +10,15 @@
     ],
     "type": "silverstripe-vendormodule",
     "require": {
-        "silverstripe/framework": "^5.0",
-        "silverstripe/graphql": "^1.0 || ^2.0 || ^3.0 || ^4.0 || ^5.0",
+        "silverstripe/framework": "^6.0",
         "silverstripe/vendor-plugin": "^2.0"
     },
     "require-dev": {
-        "phpunit/phpunit": "^9.5"
+        "phpunit/phpunit": "^11.0"
     },
     "extra": {
         "branch-alias": {
-            "dev-master": "1.0.x-dev"
+            "dev-silverstripe-6": "2.0.x-dev"
         }
     },
     "autoload": {
@@ -27,8 +26,5 @@
             "Sminnee\\ApiKey\\": "src/",
             "Sminnee\\ApiKey\\Tests\\": "tests/unit/"
         }
-    },
-    "scripts": {
-        "testCoverage": "phpdbg -qrr -d memory_limit=-1 vendor/bin/phpunit --coverage-html=tests/coverage"
     }
 }
